@@ -18,6 +18,8 @@ wl31_VPNCLIENTNUMBER=1
 wl31_TWOWAYTOGUEST=false
 wl31_ONEWAYTOGUEST=false
 wl31_CLIENTISOLATION=false
+wl31_REMOTESUBNET=
+wl31_REMOTEIFACE=
 ####################################################################
 ######                 Guest Network 2 (wl3.2)                 #####
 ####################################################################
@@ -35,6 +37,8 @@ wl32_VPNCLIENTNUMBER=1
 wl32_TWOWAYTOGUEST=false
 wl32_ONEWAYTOGUEST=false
 wl32_CLIENTISOLATION=false
+wl32_REMOTESUBNET=
+wl32_REMOTEIFACE=
 ####################################################################
 ######                 Guest Network 3 (wl3.3)                 #####
 ####################################################################
@@ -52,4 +56,6 @@ wl33_VPNCLIENTNUMBER=1
 wl33_TWOWAYTOGUEST=false
 wl33_ONEWAYTOGUEST=false
 wl33_CLIENTISOLATION=false
+wl33_REMOTESUBNET=
+wl33_REMOTEIFACE=
 ####################################################################

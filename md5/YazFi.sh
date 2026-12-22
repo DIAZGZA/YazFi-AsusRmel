@@ -1177,6 +1177,18 @@ Conf_FixBlanks(){
 			sed -i -e "s/${IFACETMPBLANK}_CLIENTISOLATION=/${IFACETMPBLANK}_CLIENTISOLATION=false/" "$SCRIPT_CONF"
 			Print_Output false "${IFACETMPBLANK}_CLIENTISOLATION is blank, setting to false" "$WARN"
 		fi
+
+		## YazFi-AsusRmel: claves de acceso a subred remota / VPN por SSID (vacias = off) ##
+		if ! grep -q "${IFACETMPBLANK}_REMOTESUBNET=" "$SCRIPT_CONF"; then
+			NUMLINE="$(grep -n "${IFACETMPBLANK}_CLIENTISOLATION=" "$SCRIPT_CONF" | awk -F ':' '{print $1}')"
+			[ -n "$NUMLINE" ] && sed -i "$((NUMLINE + 1)) i ${IFACETMPBLANK}_REMOTESUBNET=" "$SCRIPT_CONF"
+			Print_Output false "${IFACETMPBLANK}_REMOTESUBNET not found, adding (empty = off)" "$WARN"
+		fi
+		if ! grep -q "${IFACETMPBLANK}_REMOTEIFACE=" "$SCRIPT_CONF"; then
+			NUMLINE="$(grep -n "${IFACETMPBLANK}_REMOTESUBNET=" "$SCRIPT_CONF" | awk -F ':' '{print $1}')"
+			[ -n "$NUMLINE" ] && sed -i "$((NUMLINE + 1)) i ${IFACETMPBLANK}_REMOTEIFACE=" "$SCRIPT_CONF"
+			Print_Output false "${IFACETMPBLANK}_REMOTEIFACE not found, adding (empty = auto)" "$WARN"
+		fi
 	done
 
 	##-------------------------------------##
@@ -1653,6 +1665,23 @@ Firewall_Rules(){
 
 		if [ "$(eval echo '$'"$(Get_Iface_Var "$IFACE")_TWOWAYTOGUEST")" = "false" ] && [ "$(eval echo '$'"$(Get_Iface_Var "$IFACE")_ONEWAYTOGUEST")" = "true" ]; then
 			iptables -D "$FWRD" ! -i "$IFACE_WAN" -o "$IFACE" -j "$LGRJT"
+		fi
+
+		## YazFi-AsusRmel: acceso a subred remota / VPN por SSID (split: FORWARD guest->subred remota) ##
+		REMOTESUBNET_F1="$(eval echo '$'"$(Get_Iface_Var "$IFACE")_REMOTESUBNET")"
+		if [ -n "$REMOTESUBNET_F1" ]; then
+			GUESTSUBNET_F1="$(eval echo '$'"$(Get_Iface_Var "$IFACE")_IPADDR" | cut -f1-3 -d".").0/24"
+			REMOTEIFACE_F1="$(eval echo '$'"$(Get_Iface_Var "$IFACE")_REMOTEIFACE")"
+			for RSUB_F1 in $(echo "$REMOTESUBNET_F1" | tr ',' ' '); do
+				echo "$RSUB_F1" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(/[0-9]+)?$' || continue
+				if [ -z "$REMOTEIFACE_F1" ] || [ "$REMOTEIFACE_F1" = "vpndirector" ]; then
+					iptables "$ACTION" "$FWRD" -i "$IFACE" -s "$GUESTSUBNET_F1" -d "$RSUB_F1" -j ACCEPT
+					iptables "$ACTION" "$FWRD" -o "$IFACE" -s "$RSUB_F1" -d "$GUESTSUBNET_F1" -m state --state RELATED,ESTABLISHED -j ACCEPT
+				else
+					iptables "$ACTION" "$FWRD" -i "$IFACE" -o "$REMOTEIFACE_F1" -s "$GUESTSUBNET_F1" -d "$RSUB_F1" -j ACCEPT
+					iptables "$ACTION" "$FWRD" -i "$REMOTEIFACE_F1" -o "$IFACE" -s "$RSUB_F1" -d "$GUESTSUBNET_F1" -m state --state RELATED,ESTABLISHED -j ACCEPT
+				fi
+			done
 		fi
 
 		iptables "$ACTION" "$INPT" -i "$IFACE" -j "$LGRJT"

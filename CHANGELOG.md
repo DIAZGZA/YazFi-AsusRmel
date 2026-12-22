@@ -3,6 +3,18 @@
 Novedades de este fork (**DIAZGZA/YazFi-AsusRmel**) respecto al YazFi original de
 [jackyaz](https://github.com/jackyaz/YazFi). Fork bajo **GPL-3.0**; todo el mérito de YazFi es de jackyaz.
 
+## [v4.4.4-rmel.2] — 2026-12-22
+
+### Nuevo
+- **Acceso a subred remota / VPN por SSID** (función «split»). Nuevas variables por red de invitados:
+  - `wlXY_REMOTESUBNET` — subred(es) remota(s) a las que puede llegar el SSID (vacío = desactivado; admite varias separadas por comas; `0.0.0.0/0` = todo el tráfico por esa vía).
+  - `wlXY_REMOTEIFACE` — por dónde enruta: interfaz propia/túnel (p. ej. `wg21`), cliente VPN nativo (`wgc1`–`wgc5`, `tun11`–`tun15`), servidor VPN (`wgs1`, `tun21`), `vpndirector` (lo gestiona VPN Director) o vacío (autodetección por la tabla de rutas).
+  - Añade solo el permiso **FORWARD** necesario (el enrutado y el NAT los pone el túnel o VPN Director), de modo que un SSID aislado puede alcanzar una subred remota manteniendo la salida a Internet local. Pensado para redes de invitados que deben llegar a otra sede por un túnel WireGuard.
+
+### Panel
+- **Logo** integrado en la cabecera del panel (difuminado, se funde con el fondo del panel; sin recuadro ni bordes blancos).
+- **Interfaz en español**: descripción, etiquetas de la tabla, cabeceras de sección/columna, botones (Comprobar/Aplicar), radios «Sí/No» y **tooltips de ayuda**.
+
 ## [v4.4.4-rmel.1] — 2026-12-22
 
 ### Revivido / Distribución
