@@ -535,12 +535,16 @@ Auto_Cron(){
 			if [ "$STARTUPLINECOUNT" -eq 0 ]; then
 				cru a "$SCRIPT_NAME" "*/10 * * * * /jffs/scripts/$SCRIPT_NAME check"
 			fi
+			if [ "$(cru l | grep -c "${SCRIPT_NAME}sched")" -eq 0 ]; then
+				cru a "${SCRIPT_NAME}sched" "*/5 * * * * /jffs/scripts/$SCRIPT_NAME schedcheck"
+			fi
 		;;
 		delete)
 			STARTUPLINECOUNT=$(cru l | grep -c "$SCRIPT_NAME")
 
 			if [ "$STARTUPLINECOUNT" -gt 0 ]; then
 				cru d "$SCRIPT_NAME"
+				cru d "${SCRIPT_NAME}sched" 2>/dev/null
 			fi
 		;;
 	esac
@@ -1189,6 +1193,18 @@ Conf_FixBlanks(){
 			[ -n "$NUMLINE" ] && sed -i "$((NUMLINE + 1)) i ${IFACETMPBLANK}_REMOTEIFACE=" "$SCRIPT_CONF"
 			Print_Output false "${IFACETMPBLANK}_REMOTEIFACE not found, adding (empty = auto)" "$WARN"
 		fi
+
+		## YazFi-AsusRmel: horario on/off y limites de velocidad por SSID ##
+		if ! grep -q "${IFACETMPBLANK}_SCHEDULE=" "$SCRIPT_CONF"; then
+			NUMLINE="$(grep -n "${IFACETMPBLANK}_REMOTEIFACE=" "$SCRIPT_CONF" | awk -F ':' '{print $1}')"
+			[ -n "$NUMLINE" ] && sed -i "$((NUMLINE + 1)) i ${IFACETMPBLANK}_SCHEDULE=false" "$SCRIPT_CONF"
+		fi
+		for NEWKEY in SCHEDULESTART SCHEDULEEND SCHEDULEDAYS DOWNLIMIT UPLIMIT; do
+			if ! grep -q "${IFACETMPBLANK}_${NEWKEY}=" "$SCRIPT_CONF"; then
+				NUMLINE="$(grep -n "${IFACETMPBLANK}_SCHEDULE=" "$SCRIPT_CONF" | head -1 | awk -F ':' '{print $1}')"
+				[ -n "$NUMLINE" ] && sed -i "$((NUMLINE + 1)) i ${IFACETMPBLANK}_${NEWKEY}=" "$SCRIPT_CONF"
+			fi
+		done
 	done
 
 	##-------------------------------------##
@@ -2225,6 +2241,71 @@ DHCP_Conf(){
 	esac
 }
 
+## YazFi-AsusRmel: #2 horario on/off por SSID + #3 limite de velocidad por SSID ##
+Schedule_IsOn(){
+	SCHEDVAR="$(Get_Iface_Var "$1")"
+	SSTART="$(eval echo '$'"${SCHEDVAR}_SCHEDULESTART")"
+	SEND="$(eval echo '$'"${SCHEDVAR}_SCHEDULEEND")"
+	SDAYS="$(eval echo '$'"${SCHEDVAR}_SCHEDULEDAYS")"
+	if ! echo "$SSTART" | grep -qE '^[0-2][0-9]:[0-5][0-9]$' || ! echo "$SEND" | grep -qE '^[0-2][0-9]:[0-5][0-9]$'; then
+		echo "true"; return
+	fi
+	NOWDOW="$(date +%w)"
+	if [ -n "$SDAYS" ] && [ "$SDAYS" != "*" ]; then
+		case "$SDAYS" in
+			*"$NOWDOW"*) : ;;
+			*) echo "false"; return ;;
+		esac
+	fi
+	SH="${SSTART%%:*}"; SM="${SSTART##*:}"
+	EH="${SEND%%:*}"; EM="${SEND##*:}"
+	NH="$(date +%H)"; NM="$(date +%M)"
+	STARTMIN=$(( ${SH#0} * 60 + ${SM#0} ))
+	ENDMIN=$(( ${EH#0} * 60 + ${EM#0} ))
+	NOWMIN=$(( ${NH#0} * 60 + ${NM#0} ))
+	if [ "$STARTMIN" -eq "$ENDMIN" ]; then
+		echo "true"
+	elif [ "$STARTMIN" -lt "$ENDMIN" ]; then
+		if [ "$NOWMIN" -ge "$STARTMIN" ] && [ "$NOWMIN" -lt "$ENDMIN" ]; then echo "true"; else echo "false"; fi
+	else
+		if [ "$NOWMIN" -ge "$STARTMIN" ] || [ "$NOWMIN" -lt "$ENDMIN" ]; then echo "true"; else echo "false"; fi
+	fi
+}
+
+Firewall_Schedule(){
+	SCHEDACT="$1"; IFACE="$2"
+	while iptables -C "$FWRD" -i "$IFACE" -m comment --comment "YazFiSched" -j "$LGRJT" 2>/dev/null; do
+		iptables -D "$FWRD" -i "$IFACE" -m comment --comment "YazFiSched" -j "$LGRJT" 2>/dev/null
+	done
+	[ "$SCHEDACT" = "delete" ] && return 0
+	[ "$(eval echo '$'"$(Get_Iface_Var "$IFACE")_SCHEDULE")" = "true" ] || return 0
+	if [ "$(Schedule_IsOn "$IFACE")" = "false" ]; then
+		iptables -I "$FWRD" -i "$IFACE" -m comment --comment "YazFiSched" -j "$LGRJT"
+		Print_Output true "$IFACE (SSID: $(nvram get "${IFACE}_ssid")) - fuera de horario, red de invitados en pausa" "$WARN"
+	fi
+}
+
+Traffic_Shaping(){
+	SHAPEACT="$1"; IFACE="$2"
+	command -v tc >/dev/null 2>&1 || return 0
+	tc qdisc del dev "$IFACE" root 2>/dev/null
+	tc qdisc del dev "$IFACE" ingress 2>/dev/null
+	[ "$SHAPEACT" = "delete" ] && return 0
+	SHAPEVAR="$(Get_Iface_Var "$IFACE")"
+	DOWN="$(eval echo '$'"${SHAPEVAR}_DOWNLIMIT")"
+	UP="$(eval echo '$'"${SHAPEVAR}_UPLIMIT")"
+	if Validate_Number "" "$DOWN" silent && [ "$DOWN" -gt 0 ] 2>/dev/null; then
+		tc qdisc add dev "$IFACE" root handle 1: htb default 10 2>/dev/null
+		tc class add dev "$IFACE" parent 1: classid 1:10 htb rate "${DOWN}mbit" ceil "${DOWN}mbit" 2>/dev/null
+		Print_Output true "$IFACE (SSID: $(nvram get "${IFACE}_ssid")) - limite de bajada ${DOWN} Mbit/s" "$PASS"
+	fi
+	if Validate_Number "" "$UP" silent && [ "$UP" -gt 0 ] 2>/dev/null; then
+		tc qdisc add dev "$IFACE" handle ffff: ingress 2>/dev/null
+		tc filter add dev "$IFACE" parent ffff: protocol ip prio 1 u32 match u32 0 0 police rate "${UP}mbit" burst 100k drop flowid :1 2>/dev/null
+		Print_Output true "$IFACE (SSID: $(nvram get "${IFACE}_ssid")) - limite de subida ${UP} Mbit/s" "$PASS"
+	fi
+}
+
 Config_Networks(){
 	Print_Output true "$SCRIPT_NAME $SCRIPT_VERSION starting up"
 	WIRELESSRESTART="false"
@@ -2313,6 +2394,9 @@ Config_Networks(){
 				Firewall_BlockInternet delete "$IFACE" 2>/dev/null
 			fi
 
+			Traffic_Shaping create "$IFACE" 2>/dev/null
+			Firewall_Schedule create "$IFACE" 2>/dev/null
+
 			if [ "$(eval echo '$'"$(Get_Iface_Var "$IFACE")_CLIENTISOLATION")" = "true" ]; then
 				ISOBEFORE="$(nvram get "${IFACE}_ap_isolate")"
 				if ! Validate_Number "" "$ISOBEFORE" silent; then ISOBEFORE=0; fi
@@ -2355,6 +2439,9 @@ Config_Networks(){
 			Firewall_DNS delete "$IFACE" 2>/dev/null
 
 			Firewall_BlockInternet delete "$IFACE" 2>/dev/null
+
+			Traffic_Shaping delete "$IFACE" 2>/dev/null
+			Firewall_Schedule delete "$IFACE" 2>/dev/null
 
 			#Reset guest interface ISOLATION
 			ISOBEFORE="$(nvram get "${IFACE}_ap_isolate")"
@@ -3358,6 +3445,17 @@ case "$1" in
 			service restart_wireless >/dev/null 2>&1
 		fi
 
+		exit 0
+	;;
+	schedcheck)
+		if ! Conf_Exists; then exit 1; fi
+		iptables -nL "$FWRD" >/dev/null 2>&1 || exit 0
+		. "$SCRIPT_CONF"
+		for IFACE in $IFACELIST; do
+			if [ "$(eval echo '$'"$(Get_Iface_Var "$IFACE")_ENABLED")" = "true" ]; then
+				Firewall_Schedule create "$IFACE" 2>/dev/null
+			fi
+		done
 		exit 0
 	;;
 	startup)

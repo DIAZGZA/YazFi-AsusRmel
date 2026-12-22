@@ -3,6 +3,15 @@
 Novedades de este fork (**DIAZGZA/YazFi-AsusRmel**) respecto al YazFi original de
 [jackyaz](https://github.com/jackyaz/YazFi). Fork bajo **GPL-3.0**; todo el mérito de YazFi es de jackyaz.
 
+## [v4.4.4-rmel.3] — 2026-12-22
+
+### Nuevo
+- **Horario on/off por SSID** (#2). Variables nuevas por red de invitados:
+  - `wlXY_SCHEDULE` (`true`/`false`), `wlXY_SCHEDULESTART` y `wlXY_SCHEDULEEND` (formato `HH:MM`, ventana en que el SSID está **disponible**), `wlXY_SCHEDULEDAYS` (días en que se aplica: dígitos `0`=domingo…`6`=sábado, p. ej. `12345` lun‑vie; vacío/`*` = todos).
+  - Fuera de horario, YazFi **corta la conectividad** del SSID (sin reiniciar la WiFi; el SSID sigue visible pero sin internet/LAN). Se re‑evalúa por cron cada 5 min (`schedcheck`) y en cada *apply*, así el estado es siempre consistente.
+- **Límite de velocidad por SSID** (#3). Variables nuevas por red de invitados:
+  - `wlXY_DOWNLIMIT` y `wlXY_UPLIMIT` en **Mbit/s** (vacío = sin límite). Se aplica con `tc`/HTB **solo en la interfaz del invitado** (bajada por HTB en egress, subida por *policer* en ingress), aislado del QoS del WAN/IPTV.
+
 ## [v4.4.4-rmel.2] — 2026-12-22
 
 ### Nuevo

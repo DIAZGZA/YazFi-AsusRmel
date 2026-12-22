@@ -32,6 +32,12 @@ wl01_ONEWAYTOGUEST=false
 wl01_CLIENTISOLATION=false
 wl01_REMOTESUBNET=
 wl01_REMOTEIFACE=
+wl01_SCHEDULE=false
+wl01_SCHEDULESTART=
+wl01_SCHEDULEEND=
+wl01_SCHEDULEDAYS=
+wl01_DOWNLIMIT=
+wl01_UPLIMIT=
 ####################################################################
 ######                 Guest Network 2 (wl0.2)                 #####
 ####################################################################
@@ -51,6 +57,12 @@ wl02_ONEWAYTOGUEST=false
 wl02_CLIENTISOLATION=false
 wl02_REMOTESUBNET=
 wl02_REMOTEIFACE=
+wl02_SCHEDULE=false
+wl02_SCHEDULESTART=
+wl02_SCHEDULEEND=
+wl02_SCHEDULEDAYS=
+wl02_DOWNLIMIT=
+wl02_UPLIMIT=
 ####################################################################
 ######                 Guest Network 3 (wl0.3)                 #####
 ####################################################################
@@ -70,6 +82,12 @@ wl03_ONEWAYTOGUEST=false
 wl03_CLIENTISOLATION=false
 wl03_REMOTESUBNET=
 wl03_REMOTEIFACE=
+wl03_SCHEDULE=false
+wl03_SCHEDULESTART=
+wl03_SCHEDULEEND=
+wl03_SCHEDULEDAYS=
+wl03_DOWNLIMIT=
+wl03_UPLIMIT=
 ####################################################################
 ######                     5 GHz Networks                     ######
 ##### (5GHz-2 Network for Quad-Band routers, e.g. GT-AXE16000) #####
@@ -92,6 +110,12 @@ wl11_ONEWAYTOGUEST=false
 wl11_CLIENTISOLATION=false
 wl11_REMOTESUBNET=
 wl11_REMOTEIFACE=
+wl11_SCHEDULE=false
+wl11_SCHEDULESTART=
+wl11_SCHEDULEEND=
+wl11_SCHEDULEDAYS=
+wl11_DOWNLIMIT=
+wl11_UPLIMIT=
 ####################################################################
 ######                 Guest Network 2 (wl1.2)                 #####
 ####################################################################
@@ -111,6 +135,12 @@ wl12_ONEWAYTOGUEST=false
 wl12_CLIENTISOLATION=false
 wl12_REMOTESUBNET=
 wl12_REMOTEIFACE=
+wl12_SCHEDULE=false
+wl12_SCHEDULESTART=
+wl12_SCHEDULEEND=
+wl12_SCHEDULEDAYS=
+wl12_DOWNLIMIT=
+wl12_UPLIMIT=
 ####################################################################
 ######                 Guest Network 3 (wl1.3)                 #####
 ####################################################################
@@ -130,6 +160,12 @@ wl13_ONEWAYTOGUEST=false
 wl13_CLIENTISOLATION=false
 wl13_REMOTESUBNET=
 wl13_REMOTEIFACE=
+wl13_SCHEDULE=false
+wl13_SCHEDULESTART=
+wl13_SCHEDULEEND=
+wl13_SCHEDULEDAYS=
+wl13_DOWNLIMIT=
+wl13_UPLIMIT=
 ####################################################################
 ######                    5 GHz - 2 Networks                  ######
 ######     (For those with 2 5GHz radios, e.g. RT-AC5300)     ######
@@ -154,6 +190,12 @@ wl21_ONEWAYTOGUEST=false
 wl21_CLIENTISOLATION=false
 wl21_REMOTESUBNET=
 wl21_REMOTEIFACE=
+wl21_SCHEDULE=false
+wl21_SCHEDULESTART=
+wl21_SCHEDULEEND=
+wl21_SCHEDULEDAYS=
+wl21_DOWNLIMIT=
+wl21_UPLIMIT=
 ####################################################################
 ######                 Guest Network 2 (wl2.2)                 #####
 ####################################################################
@@ -173,6 +215,12 @@ wl22_ONEWAYTOGUEST=false
 wl22_CLIENTISOLATION=false
 wl22_REMOTESUBNET=
 wl22_REMOTEIFACE=
+wl22_SCHEDULE=false
+wl22_SCHEDULESTART=
+wl22_SCHEDULEEND=
+wl22_SCHEDULEDAYS=
+wl22_DOWNLIMIT=
+wl22_UPLIMIT=
 ####################################################################
 ######                 Guest Network 3 (wl2.3)                 #####
 ####################################################################
@@ -192,6 +240,12 @@ wl23_ONEWAYTOGUEST=false
 wl23_CLIENTISOLATION=false
 wl23_REMOTESUBNET=
 wl23_REMOTEIFACE=
+wl23_SCHEDULE=false
+wl23_SCHEDULESTART=
+wl23_SCHEDULEEND=
+wl23_SCHEDULEDAYS=
+wl23_DOWNLIMIT=
+wl23_UPLIMIT=
 ####################################################################
 ######                    2.4 GHz Networks                    ######
 ######        (For Quad-Band routers, e.g. GT-AXE16000)       ######
@@ -214,6 +268,12 @@ wl31_ONEWAYTOGUEST=false
 wl31_CLIENTISOLATION=false
 wl31_REMOTESUBNET=
 wl31_REMOTEIFACE=
+wl31_SCHEDULE=false
+wl31_SCHEDULESTART=
+wl31_SCHEDULEEND=
+wl31_SCHEDULEDAYS=
+wl31_DOWNLIMIT=
+wl31_UPLIMIT=
 ####################################################################
 ######                 Guest Network 2 (wl3.2)                 #####
 ####################################################################
@@ -233,6 +293,12 @@ wl32_ONEWAYTOGUEST=false
 wl32_CLIENTISOLATION=false
 wl32_REMOTESUBNET=
 wl32_REMOTEIFACE=
+wl32_SCHEDULE=false
+wl32_SCHEDULESTART=
+wl32_SCHEDULEEND=
+wl32_SCHEDULEDAYS=
+wl32_DOWNLIMIT=
+wl32_UPLIMIT=
 ####################################################################
 ######                 Guest Network 3 (wl3.3)                 #####
 ####################################################################
@@ -252,4 +318,10 @@ wl33_ONEWAYTOGUEST=false
 wl33_CLIENTISOLATION=false
 wl33_REMOTESUBNET=
 wl33_REMOTEIFACE=
+wl33_SCHEDULE=false
+wl33_SCHEDULESTART=
+wl33_SCHEDULEEND=
+wl33_SCHEDULEDAYS=
+wl33_DOWNLIMIT=
+wl33_UPLIMIT=
 ####################################################################

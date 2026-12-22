@@ -20,6 +20,12 @@ wl31_ONEWAYTOGUEST=false
 wl31_CLIENTISOLATION=false
 wl31_REMOTESUBNET=
 wl31_REMOTEIFACE=
+wl31_SCHEDULE=false
+wl31_SCHEDULESTART=
+wl31_SCHEDULEEND=
+wl31_SCHEDULEDAYS=
+wl31_DOWNLIMIT=
+wl31_UPLIMIT=
 ####################################################################
 ######                 Guest Network 2 (wl3.2)                 #####
 ####################################################################
@@ -39,6 +45,12 @@ wl32_ONEWAYTOGUEST=false
 wl32_CLIENTISOLATION=false
 wl32_REMOTESUBNET=
 wl32_REMOTEIFACE=
+wl32_SCHEDULE=false
+wl32_SCHEDULESTART=
+wl32_SCHEDULEEND=
+wl32_SCHEDULEDAYS=
+wl32_DOWNLIMIT=
+wl32_UPLIMIT=
 ####################################################################
 ######                 Guest Network 3 (wl3.3)                 #####
 ####################################################################
@@ -58,4 +70,10 @@ wl33_ONEWAYTOGUEST=false
 wl33_CLIENTISOLATION=false
 wl33_REMOTESUBNET=
 wl33_REMOTEIFACE=
+wl33_SCHEDULE=false
+wl33_SCHEDULESTART=
+wl33_SCHEDULEEND=
+wl33_SCHEDULEDAYS=
+wl33_DOWNLIMIT=
+wl33_UPLIMIT=
 ####################################################################
