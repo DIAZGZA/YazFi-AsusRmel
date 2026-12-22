@@ -1,4 +1,9 @@
 # YazFi - enhanced AsusWRT-Merlin Guest WiFi Networks
+
+> **Fork mantenido / Maintained fork.** El repositorio original [jackyaz/YazFi](https://github.com/jackyaz/YazFi) está archivado y su CDN de instalación/actualización (`jackyaz.io`) está fuera de servicio, lo que rompe la instalación y la auto-actualización del original. Este fork lo restaura sirviendo **todos** los recursos (script, interfaz web y `shared-jy`) desde GitHub. Todo el mérito de YazFi es de [jackyaz](https://github.com/jackyaz); sigue siendo libre bajo **GPL-3.0**. Mantenido por [DIAZGZA](https://github.com/DIAZGZA).
+>
+> _The upstream repository is archived and its `jackyaz.io` CDN is offline, breaking install/update. This fork restores both by serving every asset from GitHub. All credit to jackyaz; still free under GPL-3.0._
+
 [![Codacy Badge](https://api.codacy.com/project/badge/Grade/a2cf9bdec17b4b6f9b6e113f802be694)](https://app.codacy.com/app/jackyaz/YazFi?utm_source=github.com&utm_medium=referral&utm_content=jackyaz/YazFi&utm_campaign=Badge_Grade_Dashboard)
 ![Shellcheck](https://github.com/jackyaz/YazFi/actions/workflows/shellcheck.yml/badge.svg)
 
@@ -35,7 +40,7 @@ You must be running firmware Merlin 384.15/384.13_4 or Fork 43E5 (or later) [Asu
 Using your preferred SSH client/terminal, copy and paste the following command, then press Enter:
 
 ```sh
-/usr/sbin/curl -fsL --retry 3 "https://jackyaz.io/YazFi/master/install/YazFi.sh" -o /jffs/scripts/YazFi && chmod 0755 /jffs/scripts/YazFi && /jffs/scripts/YazFi install
+/usr/sbin/curl -fsL --retry 3 "https://raw.githubusercontent.com/DIAZGZA/YazFi-AsusRmel/master/install/YazFi.sh" -o /jffs/scripts/YazFi && chmod 0755 /jffs/scripts/YazFi && /jffs/scripts/YazFi install
 ```
 
 Please then follow instructions shown on-screen. An explanation of the settings is provided in the [FAQs](#explanation-of-yazfi-settings)
