@@ -56,7 +56,7 @@
 
   <!-- wordmark + tagline -->
   <text x="330" y="176" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="120" font-weight="800" fill="url(#word)" letter-spacing="-2" filter="url(#tglow)">YazFi</text>
-  <text x="334" y="228" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="600" fill="#7fb6e6" letter-spacing="1">Redes WiFi de invitados &#183; for Entware Add-ons</text>
+  <text x="334" y="228" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="29" font-weight="600" fill="#7fb6e6" letter-spacing="0.5">Redes WiFi VPN / Invitados &#183; for Entware Add-ons</text>
 
   <!-- signature -->
   <text x="1086" y="316" text-anchor="end" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#6f86a8" letter-spacing="3">DIAZGZA</text>
