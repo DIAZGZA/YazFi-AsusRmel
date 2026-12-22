@@ -40,7 +40,7 @@
 readonly SCRIPT_NAME="YazFi"
 readonly SCRIPT_CONF="/jffs/addons/$SCRIPT_NAME.d/config"
 readonly YAZFI_VERSION="v4.4.4"
-readonly SCRIPT_VERSION="v4.4.4"
+readonly SCRIPT_VERSION="v4.4.5-rmel.1"
 SCRIPT_BRANCH="master"
 SCRIPT_REPO="https://raw.githubusercontent.com/DIAZGZA/YazFi-AsusRmel/$SCRIPT_BRANCH"
 readonly SCRIPT_DIR="/jffs/addons/$SCRIPT_NAME.d"
@@ -2287,7 +2287,7 @@ Firewall_Schedule(){
 
 Traffic_Shaping(){
 	SHAPEACT="$1"; IFACE="$2"
-	command -v tc >/dev/null 2>&1 || return 0
+	type tc >/dev/null 2>&1 || return 0
 	tc qdisc del dev "$IFACE" root 2>/dev/null
 	tc qdisc del dev "$IFACE" ingress 2>/dev/null
 	[ "$SHAPEACT" = "delete" ] && return 0

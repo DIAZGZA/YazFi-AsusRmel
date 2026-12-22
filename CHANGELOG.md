@@ -3,7 +3,9 @@
 Novedades de este fork (**DIAZGZA/YazFi-AsusRmel**) respecto al YazFi original de
 [jackyaz](https://github.com/jackyaz/YazFi). Fork bajo **GPL-3.0**; todo el mérito de YazFi es de jackyaz.
 
-## [v4.4.4-rmel.3] — 2026-12-22
+## [v4.4.5-rmel.1] — 2026-12-22
+
+> Sube `SCRIPT_VERSION` a **v4.4.5-rmel.1** (el fork sirve su propio endpoint de versión, así que el panel ya avisa de "actualización disponible" de verdad, no solo por md5).
 
 ### Nuevo
 - **Horario on/off por SSID** (#2). Variables nuevas por red de invitados:
