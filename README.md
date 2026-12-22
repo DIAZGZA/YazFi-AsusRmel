@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="YazFi" width="540">
+  <img src="assets/logo.png" alt="YazFi" width="640">
 </p>
 
 <h1 align="center">YazFi — Redes WiFi de invitados mejoradas para AsusWRT-Merlin</h1>
