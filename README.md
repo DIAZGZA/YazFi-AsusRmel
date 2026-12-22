@@ -1,140 +1,100 @@
-# YazFi - enhanced AsusWRT-Merlin Guest WiFi Networks
+<p align="center">
+  <img src="assets/logo.svg" alt="YazFi" width="540">
+</p>
 
-> **Fork mantenido / Maintained fork.** El repositorio original [jackyaz/YazFi](https://github.com/jackyaz/YazFi) está archivado y su CDN de instalación/actualización (`jackyaz.io`) está fuera de servicio, lo que rompe la instalación y la auto-actualización del original. Este fork lo restaura sirviendo **todos** los recursos (script, interfaz web y `shared-jy`) desde GitHub. Todo el mérito de YazFi es de [jackyaz](https://github.com/jackyaz); sigue siendo libre bajo **GPL-3.0**. Mantenido por [DIAZGZA](https://github.com/DIAZGZA).
+<h1 align="center">YazFi — Redes WiFi de invitados mejoradas para AsusWRT-Merlin</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/versión-v4.4.4-1565C0">
+  <img src="https://img.shields.io/badge/licencia-GPL--3.0-11B3C7">
+  <img src="https://img.shields.io/badge/firmware-AsusWRT--Merlin-0A2A6B">
+</p>
+
+> **Fork mantenido / Maintained fork.** El repositorio original [jackyaz/YazFi](https://github.com/jackyaz/YazFi) está archivado y su CDN de instalación/actualización (`jackyaz.io`) está fuera de servicio, lo que rompe la instalación y la auto-actualización del original. Este fork lo restaura sirviendo **todos** los recursos (script, interfaz web y `shared-jy`) desde GitHub, y **añade compatibilidad con el firmware más nuevo (routers con SDN, p. ej. RT-BE88U)**. Todo el mérito de YazFi es de [jackyaz](https://github.com/jackyaz); sigue siendo libre bajo **GPL-3.0**. Mantenido por [DIAZGZA](https://github.com/DIAZGZA).
 >
-> _The upstream repository is archived and its `jackyaz.io` CDN is offline, breaking install/update. This fork restores both by serving every asset from GitHub. All credit to jackyaz; still free under GPL-3.0._
+> _Upstream is archived and its `jackyaz.io` CDN is offline. This fork restores install/update by serving every asset from GitHub and adds support for the newest firmware (SDN routers). All credit to jackyaz; still GPL-3.0._
 
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/a2cf9bdec17b4b6f9b6e113f802be694)](https://app.codacy.com/app/jackyaz/YazFi?utm_source=github.com&utm_medium=referral&utm_content=jackyaz/YazFi&utm_campaign=Badge_Grade_Dashboard)
-![Shellcheck](https://github.com/jackyaz/YazFi/actions/workflows/shellcheck.yml/badge.svg)
+## ¿Qué es?
 
-## v4.4.4
-### Updated on 2023-09-15
-## About
-Feature expansion of guest WiFi networks on AsusWRT-Merlin, including, but not limited to:
+YazFi amplía las redes WiFi de invitados de AsusWRT-Merlin con, entre otras cosas:
 
-*   Dedicated VPN WiFi networks
-*   Separate subnets for organisation of devices
-*   Restrict guests to only contact router for ICMP, DHCP, DNS, NTP and NetBIOS
-*   Allow guest networks to make use of pixelserv-tls (if installed)
-*   Allow guests to use a local DNS server
-*   Extend DNS Filter to guest networks
+- **Subred separada** por cada red de invitados (organiza tus dispositivos).
+- **Redes WiFi dedicadas a VPN** (envía una red de invitados por un VPN client).
+- **Restringir** a los invitados a contactar solo con el router (ICMP, DHCP, DNS, NTP, NetBIOS).
+- **DNS local** para invitados y extensión de **DNS Filter** a las redes de invitados.
+- **Aislamiento de clientes** y control de acceso LAN ↔ invitado (uni o bidireccional).
 
-YazFi is free to use under the [GNU General Public License version 3](https://opensource.org/licenses/GPL-3.0) (GPL 3.0).
+La configuración se hace desde un **panel web** integrado en la interfaz del router (sección *Guest Network*) o desde el **menú por terminal**.
 
-### Supporting development
-Love the script and want to support future development? Any and all donations gratefully received!
+## Novedades de este fork
 
-| [![paypal](https://www.paypalobjects.com/en_GB/i/btn/btn_donate_LG.gif)](https://www.paypal.com/donate/?hosted_button_id=47UTYVRBDKSTL) <br /><br /> [**PayPal donation**](https://www.paypal.com/donate/?hosted_button_id=47UTYVRBDKSTL) | [![paypal](https://puu.sh/IAhtp/3788f3a473.png)](https://www.paypal.com/donate/?hosted_button_id=47UTYVRBDKSTL) |
-| :----: | --- |
+- Instalación y actualización servidas íntegramente desde GitHub (sin depender de `jackyaz.io`).
+- `shared-jy` (tema/JS de la interfaz) incluido dentro del propio fork.
+- **Compatibilidad con firmware nuevo / SDN** (p. ej. RT-BE88U): se corrige el montaje de la pestaña del menú y varios problemas de la página web que impedían que el panel cargara (jQuery, `httpApi.js`, manejadores `unload`, `noConflict`).
 
-## Supported firmware versions
-### Core YazFi features
-You must be running firmware no older than:
-*   [Asuswrt-Merlin](https://asuswrt.lostrealm.ca/) 384.5
-*   [john9527 fork](https://www.snbforums.com/threads/fork-asuswrt-merlin-374-43-lts-releases-v37ea.18914/) 374.43_32D6j9527
+## Requisitos
 
-### WebUI page for YazFi
-You must be running firmware Merlin 384.15/384.13_4 or Fork 43E5 (or later) [Asuswrt-Merlin](https://asuswrt.lostrealm.ca/)
+- [Asuswrt-Merlin](https://asuswrt.lostrealm.ca/) 384.5 o superior (para la interfaz web: 384.15/384.13_4 o superior).
+- **Entware** instalado (amtm). Requiere `jq` y `column`.
 
-## Installation
-Using your preferred SSH client/terminal, copy and paste the following command, then press Enter:
+## Instalación
+
+Desde tu cliente SSH, pega este comando y pulsa Enter:
 
 ```sh
 /usr/sbin/curl -fsL --retry 3 "https://raw.githubusercontent.com/DIAZGZA/YazFi-AsusRmel/master/install/YazFi.sh" -o /jffs/scripts/YazFi && chmod 0755 /jffs/scripts/YazFi && /jffs/scripts/YazFi install
 ```
 
-Please then follow instructions shown on-screen. An explanation of the settings is provided in the [FAQs](#explanation-of-yazfi-settings)
+Después, la configuración está disponible en la pestaña **YazFi** del menú del router (sección *Guest Network*).
 
-## Usage
-### WebUI
-YazFi can be configured via the WebUI, in the Guest Network section.
+## Uso
 
-### Command Line
-To launch the YazFi menu after installation, use:
+### Panel web
+Configura YazFi desde la interfaz del router, en la sección *Guest Network* → pestaña **YazFi**.
+
+### Terminal
+Lanza el menú con:
+
 ```sh
 YazFi
 ```
 
-If you do not have Entware installed, you will need to use the full path:
+Si no tienes Entware en el `PATH`, usa la ruta completa: `/jffs/scripts/YazFi`.
+
+## Ajustes (por red de invitados `wlXY`)
+
+| Ajuste | Qué hace |
+|--------|----------|
+| `_ENABLED` | Activa YazFi para esta red de invitados (true/false). |
+| `_IPADDR` | Dirección IP / subred de la red de invitados. |
+| `_DHCPSTART` / `_DHCPEND` | Inicio y fin del rango DHCP (2–253 / 3–254). |
+| `_DHCPLEASE` | Tiempo de concesión DHCP (120 s a 90 días; admite `s`, `m`, `h`, `d`, `w`; `0`/`I` = infinito). |
+| `_DNS1` / `_DNS2` | Resolutores DNS primario y secundario. |
+| `_FORCEDNS` | Forzar/redirigir las peticiones DNS de los invitados a `_DNS1` (true/false). |
+| `_REDIRECTALLTOVPN` | Enviar el tráfico de la red de invitados por una VPN (true/false). |
+| `_VPNCLIENTNUMBER` | Número del VPN Client por el que enviar el tráfico (1–5). |
+| `_TWOWAYTOGUEST` | Acceso **bidireccional** LAN ↔ red de invitados (true/false). |
+| `_ONEWAYTOGUEST` | Acceso **unidireccional**: la LAN inicia conexiones hacia los invitados, no al revés (true/false). |
+| `_CLIENTISOLATION` | Impide que los clientes de la red de invitados se vean entre sí (true/false). |
+
+## Reglas de firewall propias
+
+YazFi ejecuta tus scripts después de montar la red de invitados. Crea un `.sh` ejecutable en:
+
 ```sh
-/jffs/scripts/YazFi
+/jffs/addons/YazFi.d/userscripts.d/mi_script.sh
+chmod +x /jffs/addons/YazFi.d/userscripts.d/mi_script.sh
 ```
 
-## Screenshots
+Ejemplo (permitir a un invitado de 2,4 GHz hablar con una IP concreta de la LAN, con acceso "una vía" activado):
 
-![WebUI](https://puu.sh/HgmLl/178327b437.png)
-
-![CLI](https://puu.sh/HgmF1/5a8ae7ed82.png)
-
-## Help
-Please post about any issues and problems here: [Asuswrt-Merlin AddOns on SNBForums](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=13)
-
-## FAQs
-### Explanation of YazFi settings
-#### wl01_ENABLED
-Enable YazFi for this Guest Network (true/false)
-
-#### wl01_IPADDR
-IP address/subnet to use for Guest Network
-
-#### wl01_DHCPSTART
-Start of DHCP pool (2-253)
-
-#### wl01_DHCPEND
-End of DHCP pool (3-254)
-
-#### wl01_DHCPLEASE
-DHCP Lease Time: 120 to 7776000 seconds (2 minutes to 90 days). Values can be entered in seconds (e.g. 86400s), minutes (e.g. 1440m), hours (e.g. 24h), days (e.g. 2d), or weeks (e.g. 2w). A single digit ZERO '0' or an upper-case letter 'I' indicates that an "infinite" lease time value will be applied.
-
-#### wl01_DNS1
-IP address for primary DNS resolver
-
-#### wl01_DNS2
-IP address for secondary DNS resolver
-
-#### wl01_FORCEDNS
-Should Guest Network DNS requests be forced/redirected to DNS1? (true/false)
-N.B. This setting is ignored if sending to VPN, and VPN Client's DNS configuration is Exclusive
-
-#### wl01_REDIRECTALLTOVPN
-Should Guest Network traffic be sent via VPN? (true/false)
-
-#### wl01_VPNCLIENTNUMBER
-The number of the VPN Client to send traffic through (1-5)
-
-#### wl01_TWOWAYTOGUEST
-Should LAN/Guest Network traffic have unrestricted access to each other? (true/false)
-Cannot be enabled if _ONEWAYTOGUEST is enabled
-
-#### wl01_ONEWAYTOGUEST
-Should LAN be able to initiate connections to Guest Network clients (but not the opposite)? (true/false)
-Cannot be enabled if _TWOWAYTOGUEST is enabled
-
-#### wl01_CLIENTISOLATION
-Should Guest Network radio prevent clients from talking to each other? (true/false)
-
-### Custom firewall rules
-Yes. YazFi supports calling custom scripts after setting up the guest network. To use a user script, create your script file the appropriate directory with a .sh extension. e.g.
-```sh
-/jffs/addons/YazFi.d/userscripts.d/myscript.sh
-```
-Remember to make it executable with
-```sh
-chmod +x /jffs/addons/YazFi.d/userscripts.d/myscript.sh
-```
-An example script to allow a guest on 2.4GHz guest 1 to talk to a specific IP address on the LAN:
 ```sh
 #!/bin/sh
 iptables -I YazFiFORWARD -i wl0.1 -o br0 -d 192.168.1.50 -j ACCEPT
 ```
-The above will work if "One way" access to the guest enabled. With no access enabled, the script would be:
-```sh
-#!/bin/sh
-iptables -I YazFiFORWARD -i wl0.1 -o br0 -d 192.168.1.50 -j ACCEPT
-iptables -I YazFiFORWARD -i br0 -o wl0.1 -s 192.168.1.50 -j ACCEPT
-```
 
-### Scarf Gateway
-Installs and updates for this addon are redirected via the [Scarf Gateway](https://about.scarf.sh/scarf-gateway) by [Scarf](https://about.scarf.sh/about). This allows me to gather data on the number of new installations of my addons, how often users check for updates and more. This is purely for my use to actually see some usage data from my addons so that I can see the value provided by my continued work. It does not mean I am going to start charging to use my addons. My addons have been, are, and will always be completely free to use.
+## Créditos y licencia
 
-Please refer to Scarf's [Privacy Policy](https://about.scarf.sh/privacy) for more information about the data that is collected and how it is processed.
+YazFi es obra de [**jackyaz**](https://github.com/jackyaz). Este fork solo restaura su distribución y añade compatibilidad con firmware nuevo. Software libre bajo [**GPL-3.0**](https://opensource.org/licenses/GPL-3.0).
+
+Soporte original de la comunidad: [Asuswrt-Merlin AddOns en SNBForums](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=13).
