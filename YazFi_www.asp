@@ -285,5 +285,48 @@ var clientswl01=[],sortnamewl01="Hostname",sortdirwl01="asc",clientswl02=[],sort
 <input type="hidden" name="action_wait" value="">
 </form>
 <div id="footer"></div>
+<script id="YazFiVPNInfo" type="text/javascript">
+/* Panel VPN-puente (DIAZGZA): bajo cada "VPN Client No." muestra el tipo + interfaz
+   + subred de REMOTEIFACE/REMOTESUBNET (Funcion #1 del fork). Solo anade; no toca el resto. */
+(function(){
+  function vpnType(ifc){
+    ifc=(ifc||'').toLowerCase();
+    if(/^wgc?\d/.test(ifc)||/^wg\d/.test(ifc)) return 'WireGuard';
+    if(/^(ovpnc|tun)\d/.test(ifc)||/^ovpn/.test(ifc)) return 'OpenVPN';
+    if(/^pptp/.test(ifc)) return 'PPTP';
+    if(/^(ipsec|xfrm)/.test(ifc)) return 'IPsec';
+    return ifc ? ('VPN ('+ifc+')') : '';
+  }
+  var tries=0;
+  function run(){
+    var J=window.$j||window.jQuery;
+    if(!J || !window.yazfi_settings || !J('input[name$=_vpnclientnumber]').length){
+      if(tries++<40){ setTimeout(run,800); } return;
+    }
+    var rif={}, rsub={};
+    window.yazfi_settings.forEach(function(s){
+      var k=(s[0]||'').toLowerCase(), v=(s[1]||'').trim();
+      var m=k.match(/^(wl[0-3][1-3])_remoteiface$/);  if(m){ rif[m[1]]=v; }
+      var n=k.match(/^(wl[0-3][1-3])_remotesubnet$/); if(n){ rsub[n[1]]=v; }
+    });
+    J('input[name^=yazfi_wl][name$=_vpnclientnumber]').each(function(){
+      var $i=J(this);
+      if($i.data('vpninfo')) return;
+      $i.data('vpninfo',1);
+      var pfx=this.name.replace('yazfi_','').replace('_vpnclientnumber','');
+      var ifc=rif[pfx]||'', sub=rsub[pfx]||'';
+      if(!ifc){ return; }
+      var html='<div class="yazfi-vpninfo" style="margin-top:4px;font-size:11px;line-height:1.35;color:#8fe3b0;">'
+             + '&#128274; <b>'+vpnType(ifc)+'</b> &middot; '+ifc
+             + (sub ? '<br><span style="color:#9fc;">&rarr; '+sub+'</span>' : '')
+             + '</div>';
+      $i.after(html);
+    });
+  }
+  if(window.addEventListener){ window.addEventListener('load', function(){ setTimeout(run,1500); }); }
+  setTimeout(run,2500);
+})();
+</script>
+
 </body>
 </html>

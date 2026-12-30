@@ -40,7 +40,7 @@
 readonly SCRIPT_NAME="YazFi"
 readonly SCRIPT_CONF="/jffs/addons/$SCRIPT_NAME.d/config"
 readonly YAZFI_VERSION="v4.4.4"
-readonly SCRIPT_VERSION="v4.4.5-rmel.1"
+readonly SCRIPT_VERSION="v4.4.6-rmel.1"
 SCRIPT_BRANCH="master"
 SCRIPT_REPO="https://raw.githubusercontent.com/DIAZGZA/YazFi-AsusRmel/$SCRIPT_BRANCH"
 readonly SCRIPT_DIR="/jffs/addons/$SCRIPT_NAME.d"

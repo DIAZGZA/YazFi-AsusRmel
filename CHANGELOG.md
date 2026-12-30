@@ -3,6 +3,14 @@
 Novedades de este fork (**DIAZGZA/YazFi-AsusRmel**) respecto al YazFi original de
 [jackyaz](https://github.com/jackyaz/YazFi). Fork bajo **GPL-3.0**; todo el mérito de YazFi es de jackyaz.
 
+## [v4.4.6-rmel.1] — 2026-12-30
+
+> Panel: muestra la VPN-puente configurada en cada SSID (tipo + interfaz + subred).
+
+### Panel
+- Bajo **"VPN Client No."** de cada red de invitados que tenga `REMOTEIFACE`/`REMOTESUBNET` configurados (función «split», #1), el panel muestra ahora el **tipo de VPN** (WireGuard / OpenVPN / PPTP / IPsec), la **interfaz** (p. ej. `wg21`) y la **subred remota** a la que llega (p. ej. `192.168.0.0/24`).
+- Implementado como bloque añadido al final de `YazFi_www.asp` (lee `yazfi_settings`, ya cargado por `get_conf_file`); **no modifica** el resto del panel, así que si algo fallara solo no se mostraría el extra.
+
 ## [v4.4.5-rmel.1] — 2026-12-22
 
 > Sube `SCRIPT_VERSION` a **v4.4.5-rmel.1** (el fork sirve su propio endpoint de versión, así que el panel ya avisa de "actualización disponible" de verdad, no solo por md5).
